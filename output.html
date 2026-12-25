@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyline output</title>
+<link rel="stylesheet" href="./src/client/output.css">
+</head>
+<body>
+<!--
+  Graphics output. Add it to OBS or vMix as a browser source, 1920 x 1080.
+  The background is transparent, so the graphics key over the camera.
+  ?bg=1      show a sample background (for monitors and demos)
+  ?mode=preview  show what the program would look like after the next TAKE
+-->
+<div id="stage" class="stage">
+  <div class="bg" aria-hidden="true"></div>
+  <div id="layers"></div>
+  <div class="status" id="status"></div>
+</div>
+<script type="module" src="./src/client/output.ts"></script>
+</body>
+</html>

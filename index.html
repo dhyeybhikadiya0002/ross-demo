@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyline</title>
+<meta name="description" content="Live broadcast graphics, controlled from the browser. Unofficial portfolio project.">
+<link rel="stylesheet" href="./src/client/control.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#151c28" stroke="#2c3a52"/>
+      <rect x="6" y="18" width="18" height="5" rx="1" fill="#ff3b3b"/><rect x="6" y="11" width="11" height="5" rx="1" fill="#e8eef7"/></svg>
+    <div><b>Keyline</b><span>Live broadcast graphics</span></div>
+  </div>
+  <div class="status" id="status"></div>
+</header>
+
+<main>
+  <section class="monitors">
+    <figure class="mon pvw"><figcaption>PREVIEW <span id="pvw-name"></span></figcaption><iframe id="pvw" title="Preview monitor"></iframe></figure>
+    <div class="bus">
+      <button class="take" id="take" title="TAKE (Space)">TAKE</button>
+      <button id="next" title="Next (N)">NEXT ↓</button>
+      <button id="clear-all" class="danger" title="Clear all (Esc)">CLEAR ALL</button>
+      <div class="layer-clear" id="layer-clear"></div>
+    </div>
+    <figure class="mon pgm"><figcaption><span class="tally" id="tally">PROGRAM</span> <span id="pgm-names"></span></figcaption><iframe id="pgm" title="Program monitor"></iframe></figure>
+  </section>
+
+  <section class="panel rundown">
+    <div class="head"><h2>Rundown</h2><span class="hint">Click = cue to preview · double-click = take</span></div>
+    <ol id="rundown"></ol>
+    <div class="add">
+      <select id="add-template" aria-label="New graphic type">
+        <option value="lower-third">Lower third</option><option value="fullscreen">Full-screen card</option><option value="ticker">Ticker</option>
+      </select>
+      <button id="add">+ Add graphic</button>
+    </div>
+  </section>
+
+  <section class="panel game">
+    <div class="head"><h2>Game</h2></div>
+    <div class="teams" id="teams"></div>
+    <div class="clock">
+      <div class="big" id="clock">20:00</div>
+      <div class="row">
+        <button id="clock-toggle" title="Start / stop (C)">Start</button>
+        <button id="clock-reset">Reset</button>
+        <label>Period <button id="per-dn" aria-label="Previous period">−</button> <b id="period">1</b> <button id="per-up" aria-label="Next period">+</button></label>
+      </div>
+      <div class="row"><input id="clock-set" placeholder="m:ss" aria-label="Set clock"><button id="clock-set-btn">Set clock</button></div>
+    </div>
+  </section>
+
+  <section class="panel editor">
+    <div class="head"><h2>Edit <span id="edit-name" class="hint"></span></h2></div>
+    <div id="editor"></div>
+  </section>
+
+  <section class="panel keys">
+    <div class="head"><h2>Keys</h2></div>
+    <dl>
+      <dt>Space / Enter</dt><dd>TAKE preview to program</dd>
+      <dt>N / ↓</dt><dd>Cue next item</dd>
+      <dt>Esc</dt><dd>Clear all graphics</dd>
+      <dt>1 2 3 4</dt><dd>Clear bug / lower / ticker / full</dd>
+      <dt>Q / P</dt><dd>Goal home / away</dd>
+      <dt>C</dt><dd>Start / stop clock</dd>
+    </dl>
+    <p class="hint" id="output-url"></p>
+  </section>
+</main>
+<footer>Keyline is an unofficial portfolio project by Dhyey Bhikadiya. Not affiliated with any broadcast equipment maker. Teams, players and headlines are invented.</footer>
+<script type="module" src="./src/client/control.ts"></script>
+</body>
+</html>
